@@ -1,0 +1,210 @@
+.restaurar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* ======================== UPLOAD ======================== */
+.upload-section {
+  padding: 4rem 2rem;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  border: 2px dashed var(--color-outline-variant);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-section:not(.has-file):hover, .upload-section.drag-over {
+  border-color: var(--color-primary);
+  background: rgba(6, 182, 212, 0.05);
+  box-shadow: 0 0 24px rgba(76, 215, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+.upload-section.has-file {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--color-outline);
+  cursor: default;
+  aspect-ratio: 16/9;
+}
+
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.upload-icon {
+  font-size: 4rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(76, 215, 246, 0.3));
+}
+
+.upload-dropzone h3 {
+  color: var(--color-on-surface);
+  pointer-events: none;
+}
+
+.upload-dropzone p {
+  color: var(--color-on-surface-variant);
+  pointer-events: none;
+}
+
+/* Loading */
+.upload-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+}
+
+.loading-spinner {
+  animation: spin 1.5s linear infinite;
+  font-size: 2rem;
+}
+
+.loading-spinner-large {
+  animation: spin 2s linear infinite;
+  font-size: 3.5rem;
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 20px rgba(76, 215, 246, 0.5));
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Preview */
+.file-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 20, 36, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.file-preview:hover .preview-overlay {
+  opacity: 1;
+}
+
+.success-icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+}
+
+/* ======================== PROCESSING ======================== */
+.processing-visual {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  max-height: 420px;
+}
+
+.processing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35) blur(3px);
+}
+
+.processing-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.processing-spinner-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(76, 215, 246, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(76, 215, 246, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(76, 215, 246, 0.4); }
+}
+
+.processing-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.processing-hint {
+  font-size: 0.8rem;
+  color: var(--color-outline);
+}
+
+/* ======================== FOOTER & RESULT ======================== */
+.action-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.result-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ======================== ANIMATIONS ======================== */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
