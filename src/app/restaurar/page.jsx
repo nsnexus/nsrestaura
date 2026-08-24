@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useRef } from 'react';
 import { FiUploadCloud, FiStar, FiRefreshCw, FiCheckCircle, FiDownload } from 'react-icons/fi';
 import ComparisonSlider from '../components/ComparisonSlider';
@@ -69,7 +71,7 @@ function RestaurarFoto() {
       // que é especializado em restaurar a foto por completo.
       formData.append('removeScratches', 'true');
 
-      const response = await fetch('http://localhost:3001/api/restaurar', {
+      const response = await fetch('/api/restaurar', {
         method: 'POST',
         body: formData,
       });
@@ -97,7 +99,7 @@ function RestaurarFoto() {
   const handleDownload = async () => {
     if (!restoredResult) return;
     try {
-      const response = await fetch('http://localhost:3001/api/download-proxy', {
+      const response = await fetch('/api/download-proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: restoredResult }),

@@ -1,9 +1,11 @@
-import { Link } from 'react-router-dom';
+"use client";
+
+import Link from 'next/link';
 import { FiStar, FiArrowRight, FiZap, FiDroplet, FiMaximize, FiImage } from 'react-icons/fi';
-import useGallery from '../hooks/useGallery';
+import useGallery from '../../hooks/useGallery';
 import './Home.css';
 
-function Home() {
+export default function Home() {
   const { count } = useGallery();
 
   return (
@@ -23,10 +25,10 @@ function Home() {
             </div>
           )}
           <div className="hero-actions">
-            <Link to="/restaurar" className="btn btn-primary btn-large glow-active">
+            <Link href="/restaurar" className="btn btn-primary btn-large glow-active">
               <FiStar /> Começar Agora <FiArrowRight />
             </Link>
-            <Link to="/galeria" className="btn btn-secondary btn-large">
+            <Link href="/galeria" className="btn btn-secondary btn-large">
               Ver Galeria
             </Link>
           </div>
@@ -98,5 +100,3 @@ function Home() {
     </div>
   );
 }
-
-export default Home;

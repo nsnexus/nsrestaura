@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useRef } from 'react';
 import { FiUploadCloud, FiStar, FiRefreshCw, FiCheckCircle, FiDownload } from 'react-icons/fi';
 import './CriarBook.css';
@@ -70,7 +72,7 @@ function CriarBook() {
       formData.append('image', rawFile);
       formData.append('themePrompt', selectedTheme.prompt);
 
-      const response = await fetch('http://localhost:3001/api/criar-book', {
+      const response = await fetch('/api/criar-book', {
         method: 'POST',
         body: formData,
       });

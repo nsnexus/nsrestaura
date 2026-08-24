@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from 'react';
 import { FiGrid, FiDownload, FiTrash2, FiX, FiImage, FiArrowRight, FiClock, FiZap, FiDroplet, FiMaximize } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import ComparisonSlider from '../components/ComparisonSlider';
 import useGallery from '../hooks/useGallery';
 import './Galeria.css';
@@ -12,7 +14,7 @@ function Galeria() {
 
   const handleDownload = async (url) => {
     try {
-      const response = await fetch('http://localhost:3001/api/download-proxy', {
+      const response = await fetch('/api/download-proxy', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url }),
@@ -61,7 +63,7 @@ function Galeria() {
           </div>
           <h3>Nenhuma foto restaurada ainda</h3>
           <p>Suas fotos restauradas aparecerão aqui automaticamente.</p>
-          <Link to="/restaurar" className="btn btn-primary glow-active">
+          <Link href="/restaurar" className="btn btn-primary glow-active">
             <FiImage style={{ marginRight: '0.5rem' }} /> Restaurar uma foto <FiArrowRight style={{ marginLeft: '0.5rem' }} />
           </Link>
         </div>
