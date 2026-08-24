@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { FiGrid, FiDownload, FiTrash2, FiX, FiImage, FiArrowRight, FiClock, FiZap, FiDroplet, FiMaximize } from 'react-icons/fi';
 import Link from 'next/link';
-import ComparisonSlider from '../components/ComparisonSlider';
-import useGallery from '../hooks/useGallery';
+import ComparisonSlider from '@/components/ComparisonSlider';
+import useGallery from '@/hooks/useGallery';
 import './Galeria.css';
 
 function Galeria() {

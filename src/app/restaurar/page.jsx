@@ -2,8 +2,8 @@
 
 import { useState, useRef } from 'react';
 import { FiUploadCloud, FiStar, FiRefreshCw, FiCheckCircle, FiDownload } from 'react-icons/fi';
-import ComparisonSlider from '../components/ComparisonSlider';
-import useGallery from '../hooks/useGallery';
+import ComparisonSlider from '@/components/ComparisonSlider';
+import useGallery from '@/hooks/useGallery';
 import './RestaurarFoto.css';
 
 function RestaurarFoto() {

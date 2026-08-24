@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { FiStar, FiArrowRight, FiZap, FiDroplet, FiMaximize, FiImage } from 'react-icons/fi';
-import useGallery from '../../hooks/useGallery';
+import useGallery from '@/hooks/useGallery';
 import './Home.css';
 
 export default function Home() {
